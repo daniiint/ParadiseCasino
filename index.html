@@ -7,21 +7,20 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: #070b14;
-      --bg-2: #0d1322;
-      --card: rgba(20, 28, 46, 0.88);
-      --card-solid: #141c2e;
-      --card-2: #1b253d;
+      --bg: #09090f;
+      --bg-elevated: #12121d;
+      --card: #171726;
+      --card-hover: #1e1e32;
+      --input-bg: #10101b;
       --border: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(245, 158, 11, 0.35);
+      --border-strong: rgba(139, 92, 246, 0.45);
       --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #22c55e;
-      --accent-dark: #15803d;
+      --muted: #9ca3af;
+      --violet: #7c3aed;
+      --violet-2: #9333ea;
       --gold: #fbbf24;
-      --gold-2: #f59e0b;
-      --danger: #f87171;
-      --blue: #3b82f6;
+      --green: #22c55e;
+      --red: #ef4444;
       --radius: 18px;
       --nav-h: 68px;
     }
@@ -36,126 +35,305 @@
 
     body {
       background:
-        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.14), transparent 42%),
-        radial-gradient(circle at 85% 12%, rgba(34, 197, 94, 0.11), transparent 40%),
-        linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+        radial-gradient(circle at 50% -10%, rgba(124, 58, 237, 0.28), transparent 48%),
+        radial-gradient(circle at 90% 18%, rgba(251, 191, 36, 0.10), transparent 36%),
+        var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px 14px calc(var(--nav-h) + 24px);
+      padding: 12px 14px calc(var(--nav-h) + 26px);
+      overflow-x: hidden;
     }
 
+    /* Шапка в стиле Vavada: бренд + баланс + быстрый плюс */
     .topbar {
       position: sticky;
       top: 10px;
-      z-index: 15;
+      z-index: 20;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: rgba(15, 22, 38, 0.86);
-      backdrop-filter: blur(14px);
+      background: rgba(18, 18, 29, 0.88);
+      backdrop-filter: blur(16px);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 12px 14px;
-      margin-bottom: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 9px;
-      font-weight: 800;
+      font-weight: 900;
       font-size: 16px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
 
-    .brand-badge {
+    .logo-mark {
       width: 34px;
       height: 34px;
       border-radius: 11px;
       display: grid;
       place-items: center;
       font-size: 18px;
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.22), rgba(34, 197, 94, 0.16));
-      border: 1px solid var(--border-gold);
+      background: linear-gradient(135deg, var(--violet), var(--violet-2));
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.5);
+      animation: floatLogo 3s ease-in-out infinite;
+    }
+
+    @keyframes floatLogo {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2px); }
     }
 
     .brand span {
-      background: linear-gradient(90deg, #fde68a, var(--gold));
+      background: linear-gradient(90deg, #ffffff, #e9d5ff, var(--gold));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
-    .balance-pill {
-      background: linear-gradient(135deg, rgba(251, 191, 36, 0.16), rgba(245, 158, 11, 0.06));
-      border: 1px solid var(--border-gold);
-      color: var(--gold);
-      font-weight: 800;
-      font-size: 14px;
-      padding: 8px 13px;
+    .wallet-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
       border-radius: 999px;
+      padding: 4px 4px 4px 12px;
+    }
+
+    .balance-val {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--gold);
       white-space: nowrap;
-      box-shadow: 0 0 20px rgba(245, 158, 11, 0.12);
+      transition: transform 0.25s ease;
+    }
+
+    .balance-val.bump {
+      transform: scale(1.12);
+      color: #fef08a;
+    }
+
+    .quick-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--green), #16a34a);
+      color: #052010;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
+    }
+
+    /* Живая лента событий */
+    .ticker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(23, 23, 38, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 10px var(--green);
+      flex-shrink: 0;
+      animation: pulseDot 1.6s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .ticker-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #e5e7eb;
+      font-weight: 600;
     }
 
     .page {
       display: none;
-      animation: fadeIn 0.2s ease;
     }
 
     .page.active {
       display: block;
+      animation: pageEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .hero-card {
-      background: linear-gradient(135deg, rgba(28, 38, 62, 0.95), rgba(16, 23, 40, 0.95));
-      border: 1px solid var(--border-gold);
+    /* Промо-баннер */
+    .promo-banner {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, #2b1354 0%, #17172b 55%, #261909 100%);
+      border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
     }
 
-    .hero-tag {
+    .promo-banner::after {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -60%;
+      width: 45%;
+      height: 200%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+      transform: rotate(22deg);
+      animation: shineSweep 4.5s infinite;
+    }
+
+    @keyframes shineSweep {
+      0% { left: -60%; }
+      45%, 100% { left: 130%; }
+    }
+
+    .badge {
       display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
       text-transform: uppercase;
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.12);
-      border: 1px solid rgba(251, 191, 36, 0.25);
       padding: 4px 9px;
       border-radius: 999px;
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--gold);
+      border: 1px solid rgba(251, 191, 36, 0.35);
       margin-bottom: 8px;
     }
 
     .card {
       background: var(--card);
-      backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
     }
 
     .card h2 {
       font-size: 17px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-weight: 800;
+      margin-bottom: 5px;
     }
 
     .muted {
       color: var(--muted);
       font-size: 13px;
       line-height: 1.45;
+    }
+
+    /* Вкладки категорий в стиле лобби */
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 10px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--violet), var(--violet-2));
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    }
+
+    /* Карточки игр */
+    .games-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 11px;
+      margin-top: 12px;
+    }
+
+    .game-card {
+      position: relative;
+      background: linear-gradient(165deg, #202036 0%, #141422 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 124px;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .game-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.22);
+    }
+
+    .game-card:active {
+      transform: scale(0.97);
+    }
+
+    .game-card.locked {
+      opacity: 0.72;
+    }
+
+    .game-icon {
+      font-size: 26px;
+      margin-bottom: 6px;
+    }
+
+    .game-tag {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      background: rgba(34, 197, 94, 0.15);
+      color: var(--green);
+      margin-top: 8px;
+    }
+
+    .game-tag.soon {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--gold);
     }
 
     .row {
@@ -172,38 +350,40 @@
     }
 
     .chip {
-      background: var(--card-2);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 6px 11px;
+      padding: 7px 11px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
-      transition: transform 0.1s ease, border-color 0.15s ease;
-    }
-
-    .chip:active {
-      transform: scale(0.96);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
     }
 
     .chip:hover {
-      border-color: var(--border-gold);
+      border-color: var(--border-strong);
+      background: var(--card-hover);
+    }
+
+    .chip:active {
+      transform: scale(0.94);
     }
 
     input, select {
       width: 100%;
-      background: var(--card-2);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 13px;
       padding: 12px 13px;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus {
-      border-color: var(--gold-2);
+      border-color: var(--violet-2);
+      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.2);
     }
 
     button {
@@ -211,11 +391,15 @@
       border-radius: 13px;
       padding: 12px 15px;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       color: var(--text);
-      background: var(--blue);
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      background: linear-gradient(135deg, var(--violet), var(--violet-2));
+      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
+    }
+
+    button:hover {
+      filter: brightness(1.06);
     }
 
     button:active {
@@ -229,72 +413,85 @@
 
     button.green {
       background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #04210f;
-      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.22);
+      color: #052010;
+      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
     }
 
     button.gold {
       background: linear-gradient(135deg, #fbbf24, #f59e0b);
-      color: #261600;
-      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.24);
+      color: #241400;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
     }
 
     button.secondary {
-      background: var(--card-2);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--text);
     }
 
-    .games-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    /* Табло броска */
+    .dice-stage {
       margin-top: 12px;
-    }
-
-    .game-tile {
-      background: linear-gradient(160deg, rgba(31, 42, 69, 0.9), rgba(20, 28, 46, 0.95));
-      border: 1px solid var(--border);
-      border-radius: 15px;
       padding: 14px;
-      text-align: left;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .game-tile .tag {
-      font-size: 10px;
-      letter-spacing: 0.5px;
-      color: var(--gold);
-      font-weight: 800;
-    }
-
-    .status-box {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border-radius: 13px;
-      background: var(--card-2);
+      border-radius: 15px;
+      background: var(--input-bg);
       border: 1px solid var(--border);
-      font-size: 13px;
-      min-height: 46px;
       display: flex;
       align-items: center;
-      line-height: 1.4;
+      justify-content: space-between;
+      gap: 12px;
+      transition: all 0.25s ease;
     }
 
-    .status-box.is-win {
-      border-color: rgba(34, 197, 94, 0.45);
-      background: rgba(34, 197, 94, 0.1);
+    .dice-number {
+      font-size: 26px;
+      font-weight: 900;
+      min-width: 76px;
+      text-align: center;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #ede9fe;
     }
 
-    .status-box.is-lose {
-      border-color: rgba(248, 113, 113, 0.45);
-      background: rgba(248, 113, 113, 0.1);
+    .dice-number.rolling {
+      animation: shakeDice 0.16s infinite;
+      color: var(--gold);
     }
 
-    .win { color: var(--accent); font-weight: 800; }
-    .lose { color: var(--danger); font-weight: 800; }
+    @keyframes shakeDice {
+      0% { transform: rotate(-4deg) scale(1.03); }
+      50% { transform: rotate(4deg) scale(0.98); }
+      100% { transform: rotate(-3deg) scale(1.02); }
+    }
+
+    .dice-stage.is-win {
+      border-color: rgba(34, 197, 94, 0.55);
+      background: rgba(34, 197, 94, 0.11);
+      animation: winFlash 0.45s ease;
+    }
+
+    .dice-stage.is-lose {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.11);
+      animation: loseShake 0.35s ease;
+    }
+
+    @keyframes winFlash {
+      0% { transform: scale(0.98); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes loseShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .win { color: var(--green); font-weight: 800; }
+    .lose { color: var(--red); font-weight: 800; }
 
     .history-item {
       display: flex;
@@ -303,6 +500,7 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
+      animation: pageEnter 0.22s ease;
     }
 
     .history-item:last-child {
@@ -318,7 +516,7 @@
     }
 
     .stat-box {
-      background: var(--card-2);
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
@@ -333,7 +531,6 @@
     .stat-val {
       font-size: 16px;
       font-weight: 800;
-      color: var(--text);
     }
 
     .bottom-nav {
@@ -342,14 +539,14 @@
       right: 10px;
       bottom: 10px;
       height: var(--nav-h);
-      background: rgba(13, 19, 34, 0.92);
-      backdrop-filter: blur(16px);
+      background: rgba(15, 15, 25, 0.92);
+      backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 20px;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      z-index: 20;
-      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      z-index: 30;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
       overflow: hidden;
     }
 
@@ -365,53 +562,92 @@
       font-weight: 700;
       color: var(--muted);
       padding: 6px 4px;
+      transition: color 0.15s ease, transform 0.15s ease;
     }
 
     .nav-btn.active {
-      color: var(--gold);
-      background: rgba(251, 191, 36, 0.08);
+      color: #fff;
+      background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.34), transparent 72%);
+    }
+
+    .nav-btn.active span:first-child {
+      transform: translateY(-2px) scale(1.08);
     }
 
     .toast {
       position: fixed;
-      top: 74px;
+      top: 72px;
       left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 29, 48, 0.96);
-      border: 1px solid var(--border-gold);
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(23, 23, 38, 0.96);
+      border: 1px solid var(--border-strong);
       color: var(--text);
-      padding: 10px 15px;
+      padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
-      font-weight: 600;
-      z-index: 50;
+      font-weight: 700;
+      z-index: 60;
       display: none;
-      max-width: 90%;
+      max-width: 92%;
       text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
     }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <header class="topbar">
     <div class="brand">
-      <div class="brand-badge">🌴</div>
-      <div><span>Paradise</span> Casino</div>
+      <div class="logo-mark">👑</div>
+      <div><span>PARADISE</span></div>
     </div>
-    <div class="balance-pill" id="balanceDisplay">0.00 ₽</div>
+    <div class="wallet-bar">
+      <div class="balance-val" id="balanceDisplay">0.00 ₽</div>
+      <button type="button" class="quick-plus" title="Пополнить" onclick="openPage('cashier')">+</button>
+    </div>
+  </header>
+
+  <div class="ticker">
+    <div class="live-dot"></div>
+    <div class="ticker-text" id="liveTicker">Мгновенные выплаты • Кости онлайн • Выбирай множитель и испытывай удачу</div>
   </div>
 
   <div class="toast" id="toast"></div>
 
   <!-- ЛОББИ -->
   <section class="page active" id="page-lobby">
-    <div class="hero-card">
-      <div class="hero-tag">Telegram Mini App</div>
-      <h2 style="font-size: 20px; margin-bottom: 6px;">Привет, <span id="lobbyName">Игрок</span>!</h2>
-      <p class="muted">Твой баланс и история операций надёжно сохраняются на сервере. Заходи в игру или пополняй счёт в пару касаний.</p>
+    <div class="promo-banner">
+      <div class="badge">🔥 Быстрый старт</div>
+      <h2 style="font-size: 20px; margin-bottom: 6px;">С возвращением, <span id="lobbyName">Игрок</span>!</h2>
+      <p class="muted">Баланс и история операций синхронизированы с сервером. Запускай игру или пополняй счёт в одно касание.</p>
       <div class="row">
-        <button class="green" style="flex: 1;" onclick="openPage('games')">🎲 Играть в Кости</button>
-        <button class="secondary" onclick="openPage('cashier')">💳 Касса</button>
+        <button class="gold" style="flex: 1;" onclick="openPage('games')">🎲 Играть сейчас</button>
+        <button class="green" onclick="openPage('cashier')">💳 Касса</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h2>Популярные игры</h2>
+        <span class="muted" style="cursor:pointer; color:#c4b5fd;" onclick="openPage('games')">Все игры →</span>
+      </div>
+      <div class="games-grid">
+        <button type="button" class="game-card" onclick="openPage('games')">
+          <div>
+            <div class="game-icon">🎲</div>
+            <div style="font-weight:800; font-size:15px;">Кости</div>
+            <div class="muted" style="font-size:11px; margin-top:2px;">Порог 5–95 и быстрый расчёт</div>
+          </div>
+          <div class="game-tag">ОНЛАЙН</div>
+        </button>
+
+        <button type="button" class="game-card locked" onclick="showToast('Игра «Мины» уже в разработке')">
+          <div>
+            <div class="game-icon">💣</div>
+            <div style="font-weight:800; font-size:15px;">Мины</div>
+            <div class="muted" style="font-size:11px; margin-top:2px;">Открывай клетки без подрыва</div>
+          </div>
+          <div class="game-tag soon">СКОРО</div>
+        </button>
       </div>
     </div>
 
@@ -425,10 +661,10 @@
   <section class="page" id="page-games">
     <div class="card">
       <h2>🎲 Кости (Dice)</h2>
-      <p class="muted">Укажи ставку и порог победы (от 5 до 95). Если выпадет число меньше порога — забираешь выигрыш.</p>
+      <p class="muted">Выбери сумму и порог от 5 до 95. Если число ниже порога — выигрыш сразу на балансе.</p>
 
       <div class="row">
-        <input type="number" id="diceBet" placeholder="Сумма ставки" min="1" step="1" value="50" />
+        <input type="number" id="diceBet" placeholder="Ставка" min="1" step="1" value="50" />
         <input type="number" id="diceTarget" placeholder="Порог (<)" min="5" max="95" step="1" value="50" />
       </div>
 
@@ -445,22 +681,56 @@
         <button class="gold" style="width: 100%;" id="rollDiceBtn" onclick="playDice()">Бросить кубик</button>
       </div>
 
-      <div class="status-box" id="diceResult">Готов к броску</div>
+      <div class="dice-stage" id="diceStage">
+        <div class="dice-number" id="diceNumBox">--.--</div>
+        <div id="diceResult" class="muted" style="flex:1;">Готов к броску</div>
+      </div>
     </div>
 
     <div class="card">
-      <h2>Скоро в каталоге</h2>
+      <h2>Каталог игр</h2>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" onclick="setFilterTab(this, 'all')">Все</button>
+        <button type="button" class="tab-btn" onclick="setFilterTab(this, 'fast')">Быстрые</button>
+        <button type="button" class="tab-btn" onclick="setFilterTab(this, 'soon')">Скоро</button>
+      </div>
+
       <div class="games-grid">
-        <div class="game-tile">
-          <div class="tag">СКОРО</div>
-          <strong>💣 Мины</strong>
-          <span class="muted">Открывай клетки и забирай множитель</span>
-        </div>
-        <div class="game-tile">
-          <div class="tag">СКОРО</div>
-          <strong>🚀 Краш</strong>
-          <span class="muted">Успей забрать ставку до взлёта</span>
-        </div>
+        <button type="button" class="game-card" data-cat="fast" onclick="document.getElementById('diceBet').scrollIntoView({behavior:'smooth'})">
+          <div>
+            <div class="game-icon">🎲</div>
+            <div style="font-weight:800;">Кости</div>
+            <div class="muted" style="font-size:11px;">Мгновенный бросок</div>
+          </div>
+          <div class="game-tag">АКТИВНА</div>
+        </button>
+
+        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Мины» появятся в следующем обновлении')">
+          <div>
+            <div class="game-icon">💣</div>
+            <div style="font-weight:800;">Мины</div>
+            <div class="muted" style="font-size:11px;">Растущий множитель</div>
+          </div>
+          <div class="game-tag soon">СКОРО</div>
+        </button>
+
+        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Краш» появится в следующем обновлении')">
+          <div>
+            <div class="game-icon">🚀</div>
+            <div style="font-weight:800;">Краш</div>
+            <div class="muted" style="font-size:11px;">График множителя</div>
+          </div>
+          <div class="game-tag soon">СКОРО</div>
+        </button>
+
+        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Рулетка» появится в следующем обновлении')">
+          <div>
+            <div class="game-icon">🎡</div>
+            <div style="font-weight:800;">Рулетка</div>
+            <div class="muted" style="font-size:11px;">Красное / Чёрное / Зеро</div>
+          </div>
+          <div class="game-tag soon">СКОРО</div>
+        </button>
       </div>
     </div>
   </section>
@@ -468,10 +738,10 @@
   <!-- КАССА -->
   <section class="page" id="page-cashier">
     <div class="card">
-      <h2>Пополнение баланса</h2>
-      <p class="muted">Средства начисляются через сервер и сразу сохраняются в твоём аккаунте.</p>
+      <h2>Пополнение счёта</h2>
+      <p class="muted">Выбери сумму и способ — баланс обновится сразу после ответа сервера.</p>
       <div class="row">
-        <input type="number" id="depositAmount" placeholder="Сумма пополнения" min="1" step="1" value="500" />
+        <input type="number" id="depositAmount" placeholder="Сумма" min="1" step="1" value="500" />
         <select id="depositMethod">
           <option value="USDT">USDT</option>
           <option value="Карта">Карта</option>
@@ -510,11 +780,11 @@
   <!-- ПРОФИЛЬ -->
   <section class="page" id="page-profile">
     <div class="card">
-      <h2>Профиль игрока</h2>
+      <h2>Личный кабинет</h2>
       <p class="muted" id="profileSub">Загрузка данных...</p>
       <div class="stats-grid" id="profileStats"></div>
       <div class="row">
-        <button class="secondary" style="width: 100%;" onclick="syncSession(true)">Обновить с сервера</button>
+        <button class="secondary" style="width: 100%;" onclick="syncSession(true)">Синхронизировать с сервером</button>
       </div>
     </div>
   </section>
@@ -569,6 +839,19 @@
 
     const player = getTgPlayer();
     let currentUser = null;
+    let lastBalanceNum = null;
+
+    const tickerMessages = [
+      "Мгновенные выплаты • Кости онлайн • Выбирай множитель и испытывай удачу",
+      "Быстрые ставки в 1 клик: 10 ₽, 50 ₽, 100 ₽, 500 ₽ • Пополнение в кассе",
+      "Скоро в каталоге: Мины, Краш и Рулетка — следи за обновлениями"
+    ];
+    let tickerIdx = 0;
+    setInterval(() => {
+      tickerIdx = (tickerIdx + 1) % tickerMessages.length;
+      const el = document.getElementById("liveTicker");
+      if (el) el.textContent = tickerMessages[tickerIdx];
+    }, 3800);
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -591,6 +874,15 @@
       if (targetBtn) targetBtn.classList.add("active");
     }
 
+    function setFilterTab(btn, category) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll('#page-games .games-grid .game-card').forEach((card) => {
+        const cat = card.getAttribute("data-cat");
+        card.style.display = (category === "all" || cat === category) ? "flex" : "none";
+      });
+    }
+
     function setBet(val) {
       document.getElementById("diceBet").value = val;
     }
@@ -605,17 +897,47 @@
       document.getElementById("depositAmount").value = val;
     }
 
+    function animateBalance(targetNum) {
+      const el = document.getElementById("balanceDisplay");
+      if (lastBalanceNum === null || Math.abs(targetNum - lastBalanceNum) < 0.01) {
+        lastBalanceNum = targetNum;
+        el.textContent = `${targetNum.toFixed(2)} ₽`;
+        return;
+      }
+      const startNum = lastBalanceNum;
+      const duration = 360;
+      const startTime = performance.now();
+
+      el.classList.add("bump");
+      setTimeout(() => el.classList.remove("bump"), 380);
+
+      function step(now) {
+        const progress = Math.min(1, (now - startTime) / duration);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const cur = startNum + (targetNum - startNum) * eased;
+        el.textContent = `${cur.toFixed(2)} ₽`;
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          lastBalanceNum = targetNum;
+          el.textContent = `${targetNum.toFixed(2)} ₽`;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
     function renderUser(user) {
       currentUser = user;
-      const bal = Number(user.balance || 0).toFixed(2);
-      document.getElementById("balanceDisplay").textContent = `${bal} ₽`;
+      const balNum = Number(user.balance || 0);
+      animateBalance(balNum);
+      const balStr = balNum.toFixed(2);
       document.getElementById("lobbyName").textContent = user.firstName || "Игрок";
 
       document.getElementById("profileSub").textContent = `${user.firstName || "Игрок"} • ID: ${user.id}`;
       document.getElementById("profileStats").innerHTML = `
         <div class="stat-box">
           <div class="stat-label">Баланс</div>
-          <div class="stat-val" style="color: var(--gold);">${bal} ₽</div>
+          <div class="stat-val" style="color: var(--gold);">${balStr} ₽</div>
         </div>
         <div class="stat-box">
           <div class="stat-label">Побед / Ставок</div>
@@ -626,7 +948,7 @@
       const histEl = document.getElementById("lobbyHistory");
       const list = Array.isArray(user.history) ? user.history : [];
       if (!list.length) {
-        histEl.innerHTML = `<span class="muted">Операций пока нет. Пополни баланс или брось кубик.</span>`;
+        histEl.innerHTML = `<span class="muted">Операций пока нет. Пополни счёт или сделай первую ставку.</span>`;
         return;
       }
 
@@ -635,7 +957,7 @@
         return `
           <div class="history-item">
             <div>
-              <div style="font-weight: 600;">${item.title}</div>
+              <div style="font-weight: 700;">${item.title}</div>
               <div class="muted">${item.time || ""}</div>
             </div>
             <div class="${cls}">${item.amount}</div>
@@ -664,7 +986,7 @@
           firstName: player.firstName
         });
         renderUser(data.user);
-        if (notify) showToast("Данные обновлены с сервера");
+        if (notify) showToast("Данные синхронизированы");
       } catch (err) {
         showToast("Сервер просыпается или недоступен: " + err.message);
       }
@@ -711,11 +1033,20 @@
       const bet = Number(document.getElementById("diceBet").value);
       const target = Number(document.getElementById("diceTarget").value);
       const btn = document.getElementById("rollDiceBtn");
+      const stage = document.getElementById("diceStage");
+      const numBox = document.getElementById("diceNumBox");
       const resBox = document.getElementById("diceResult");
 
       btn.disabled = true;
-      resBox.className = "status-box";
+      stage.className = "dice-stage";
+      numBox.className = "dice-number rolling";
+      resBox.className = "muted";
+      resBox.style.flex = "1";
       resBox.textContent = "Бросаем кубик...";
+
+      const spinTimer = setInterval(() => {
+        numBox.textContent = (Math.random() * 100).toFixed(2);
+      }, 65);
 
       try {
         const data = await apiRequest("/api/bet/dice", {
@@ -724,17 +1055,26 @@
           bet,
           target
         });
+
+        await new Promise((r) => setTimeout(r, 420));
+        clearInterval(spinTimer);
+        numBox.className = "dice-number";
+        numBox.textContent = Number(data.roll).toFixed(2);
+
         renderUser(data.user);
 
         if (data.won) {
-          resBox.className = "status-box is-win";
-          resBox.innerHTML = `<span class="win">Выпало ${data.roll} (&lt; ${target}) — Победа +${Number(data.payout).toFixed(2)} ₽ (${data.mult}x)!</span>`;
+          stage.className = "dice-stage is-win";
+          resBox.innerHTML = `<span class="win">Победа +${Number(data.payout).toFixed(2)} ₽ (${data.mult}x)</span><div class="muted" style="font-size:11px;">Выпало ${data.roll} &lt; ${target}</div>`;
         } else {
-          resBox.className = "status-box is-lose";
-          resBox.innerHTML = `<span class="lose">Выпало ${data.roll} (&ge; ${target}) — Проигрыш -${bet.toFixed(2)} ₽</span>`;
+          stage.className = "dice-stage is-lose";
+          resBox.innerHTML = `<span class="lose">Проигрыш -${bet.toFixed(2)} ₽</span><div class="muted" style="font-size:11px;">Выпало ${data.roll} &ge; ${target}</div>`;
         }
       } catch (err) {
-        resBox.className = "status-box is-lose";
+        clearInterval(spinTimer);
+        numBox.className = "dice-number";
+        numBox.textContent = "ERR";
+        stage.className = "dice-stage is-lose";
         resBox.innerHTML = `<span class="lose">${err.message}</span>`;
         showToast(err.message);
       } finally {
