@@ -448,9 +448,19 @@
       transform: scale(0.97);
     }
 
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     button.green {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #052010;
+    }
+
+    button.red {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: #fff;
     }
 
     button.gold {
@@ -495,6 +505,7 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
+      overflow-y: auto;
     }
 
     .game-modal-body iframe {
@@ -514,6 +525,28 @@
       border-radius: var(--radius);
       padding: 20px;
       text-align: center;
+    }
+
+    .test-wallet-box {
+      background: var(--input-bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+      text-align: left;
+    }
+
+    .test-wallet-btns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .test-wallet-btns button {
+      padding: 9px 6px;
+      font-size: 11px;
+      border-radius: 10px;
     }
 
     .win { color: var(--green); font-weight: 800; }
@@ -772,10 +805,22 @@
         <p class="muted" style="margin-bottom: 14px;">
           Экран запуска готов. Когда добавишь URL провайдера/агрегатора на сервере, игра откроется здесь автоматически.
         </p>
-        <div class="stat-box" style="text-align: left; margin-bottom: 14px;">
+
+        <div class="stat-box" style="text-align: left; margin-bottom: 12px;">
           <div class="stat-label">Статус сессии</div>
           <div style="font-size: 12px; font-weight: 700;" id="gatewayParams">gameId: - | mode: -</div>
         </div>
+
+        <div class="test-wallet-box">
+          <div class="stat-label">Тест кошелька провайдера (/api/provider/wallet)</div>
+          <div style="font-size: 12px; margin-top: 2px;" id="walletTestStatus" class="muted">Нажми кнопку, чтобы проверить списание, выигрыш или возврат:</div>
+          <div class="test-wallet-btns">
+            <button type="button" class="red" onclick="testProviderWallet('bet', 100)">Ставка -100</button>
+            <button type="button" class="green" onclick="testProviderWallet('win', 250)">Выигрыш +250</button>
+            <button type="button" class="secondary" onclick="testProviderWallet('refund', 100)">Возврат +100</button>
+          </div>
+        </div>
+
         <button type="button" class="gold" style="width: 100%;" onclick="closeGameModal()">Вернуться в каталог</button>
       </div>
     </div>
@@ -823,6 +868,7 @@
 
     let activeProvider = "all";
     let activeCategory = "all";
+    let currentGameId = "slot";
 
     function getTgPlayer() {
       const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
@@ -913,17 +959,21 @@
     async function launchProviderGame(gameId, mode) {
       const game = GAMES_CATALOG.find((x) => x.id === gameId);
       if (!game) return;
+      currentGameId = game.id;
 
       const modal = document.getElementById("gameModal");
       const iframe = document.getElementById("gameIframe");
       const placeholder = document.getElementById("gatewayBox");
       const paramsEl = document.getElementById("gatewayParams");
+      const walletStatus = document.getElementById("walletTestStatus");
 
       document.getElementById("modalGameTitle").textContent = game.title;
       document.getElementById("modalGameMeta").textContent = `${game.provider} • Режим: ${mode === "demo" ? "Демо" : "На баланс"}`;
       document.getElementById("gatewayIcon").textContent = game.icon;
       document.getElementById("gatewayTitle").textContent = `${game.title} (${game.provider})`;
       paramsEl.textContent = "Запрашиваем игровую сессию у сервера...";
+      walletStatus.className = "muted";
+      walletStatus.textContent = "Нажми кнопку, чтобы проверить списание, выигрыш или возврат:";
 
       iframe.style.display = "none";
       iframe.src = "about:blank";
@@ -947,6 +997,41 @@
         }
       } catch (err) {
         paramsEl.textContent = `Ошибка запуска: ${err.message}`;
+        showToast(err.message);
+      }
+    }
+
+    async function testProviderWallet(action, amount) {
+      const walletStatus = document.getElementById("walletTestStatus");
+      const txId = `tx_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+
+      walletStatus.className = "muted";
+      walletStatus.textContent = "Отправляем запрос в кошелёк...";
+
+      try {
+        const data = await apiRequest("/api/provider/wallet", {
+          action,
+          userId: player.userId,
+          amount,
+          transactionId: txId,
+          gameId: currentGameId
+        });
+
+        if (data.user) {
+          renderUser(data.user);
+        } else {
+          animateBalance(Number(data.balance || 0));
+        }
+
+        const label = action === "bet" ? "Ставка" : action === "win" ? "Выигрыш" : "Возврат";
+        const cls = action === "bet" ? "lose" : "win";
+        const sign = action === "bet" ? "-" : "+";
+        walletStatus.className = cls;
+        walletStatus.textContent = `${label} ${sign}${amount} ₽ ✓ • Баланс: ${Number(data.balance || 0).toFixed(2)} ₽`;
+        showToast(`${label} проведён через сервер`);
+      } catch (err) {
+        walletStatus.className = "lose";
+        walletStatus.textContent = `Ошибка: ${err.message}`;
         showToast(err.message);
       }
     }
