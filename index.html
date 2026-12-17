@@ -44,7 +44,6 @@
       overflow-x: hidden;
     }
 
-    /* Шапка в стиле Vavada: бренд + баланс + быстрый плюс */
     .topbar {
       position: sticky;
       top: 10px;
@@ -131,7 +130,6 @@
       box-shadow: 0 0 14px rgba(34, 197, 94, 0.35);
     }
 
-    /* Живая лента событий */
     .ticker {
       display: flex;
       align-items: center;
@@ -175,15 +173,14 @@
 
     .page.active {
       display: block;
-      animation: pageEnter 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: pageEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes pageEnter {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Промо-баннер */
     .promo-banner {
       position: relative;
       overflow: hidden;
@@ -247,10 +244,9 @@
       line-height: 1.45;
     }
 
-    /* Вкладки категорий в стиле лобби */
     .tabs {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
       padding-bottom: 4px;
       margin-top: 10px;
@@ -263,12 +259,12 @@
       background: var(--input-bg);
       border: 1px solid var(--border);
       color: var(--muted);
-      padding: 8px 13px;
-      border-radius: 12px;
+      padding: 7px 12px;
+      border-radius: 11px;
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
-      transition: all 0.18s ease;
+      transition: all 0.16s ease;
     }
 
     .tab-btn.active {
@@ -278,7 +274,40 @@
       box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
     }
 
-    /* Карточки игр */
+    .provider-strip {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .provider-pill {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .provider-pill:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .provider-pill span.p-badge {
+      font-size: 10px;
+      color: var(--gold);
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
     .games-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -286,54 +315,74 @@
       margin-top: 12px;
     }
 
-    .game-card {
-      position: relative;
-      background: linear-gradient(165deg, #202036 0%, #141422 100%);
+    .slot-card {
+      background: linear-gradient(165deg, #212138 0%, #141422 100%);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
-      text-align: left;
+      padding: 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 124px;
-      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+      gap: 10px;
+      transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
     }
 
-    .game-card:hover {
+    .slot-card:hover {
       transform: translateY(-2px);
       border-color: var(--border-strong);
       box-shadow: 0 10px 24px rgba(124, 58, 237, 0.22);
     }
 
-    .game-card:active {
-      transform: scale(0.97);
+    .slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
     }
 
-    .game-card.locked {
-      opacity: 0.72;
-    }
-
-    .game-icon {
+    .slot-thumb {
       font-size: 26px;
-      margin-bottom: 6px;
+      line-height: 1;
     }
 
-    .game-tag {
-      align-self: flex-start;
+    .slot-provider {
       font-size: 10px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      color: #c4b5fd;
+      background: rgba(124, 58, 237, 0.18);
       padding: 3px 7px;
       border-radius: 7px;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--green);
-      margin-top: 8px;
+      white-space: nowrap;
     }
 
-    .game-tag.soon {
-      background: rgba(251, 191, 36, 0.14);
-      color: var(--gold);
+    .slot-title {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    .slot-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .slot-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .slot-btn {
+      flex: 1;
+      padding: 8px 6px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .slot-btn.demo {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
 
     .row {
@@ -357,12 +406,11 @@
       border-radius: 10px;
       font-size: 12px;
       font-weight: 700;
-      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+      transition: transform 0.12s ease, border-color 0.15s ease;
     }
 
     .chip:hover {
       border-color: var(--border-strong);
-      background: var(--card-hover);
     }
 
     .chip:active {
@@ -378,12 +426,10 @@
       padding: 12px 13px;
       font-size: 14px;
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     input:focus, select:focus {
       border-color: var(--violet-2);
-      box-shadow: 0 0 0 3px rgba(147, 51, 234, 0.2);
     }
 
     button {
@@ -395,32 +441,21 @@
       cursor: pointer;
       color: var(--text);
       background: linear-gradient(135deg, var(--violet), var(--violet-2));
-      transition: transform 0.12s ease, filter 0.15s ease, opacity 0.15s ease;
-    }
-
-    button:hover {
-      filter: brightness(1.06);
+      transition: transform 0.12s ease, filter 0.15s ease;
     }
 
     button:active {
       transform: scale(0.97);
     }
 
-    button:disabled {
-      opacity: 0.6;
-      cursor: not-allowed;
-    }
-
     button.green {
       background: linear-gradient(135deg, #22c55e, #16a34a);
       color: #052010;
-      box-shadow: 0 8px 22px rgba(34, 197, 94, 0.25);
     }
 
     button.gold {
       background: linear-gradient(135deg, #fbbf24, #f59e0b);
       color: #241400;
-      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.28);
     }
 
     button.secondary {
@@ -429,65 +464,57 @@
       color: var(--text);
     }
 
-    /* Табло броска */
-    .dice-stage {
-      margin-top: 12px;
-      padding: 14px;
-      border-radius: 15px;
-      background: var(--input-bg);
-      border: 1px solid var(--border);
+    /* Модальный экран запуска игры провайдера */
+    .game-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: #07070d;
+      display: none;
+      flex-direction: column;
+    }
+
+    .game-modal.open {
+      display: flex;
+      animation: pageEnter 0.2s ease;
+    }
+
+    .game-modal-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      transition: all 0.25s ease;
+      gap: 10px;
+      padding: 10px 14px;
+      background: #12121e;
+      border-bottom: 1px solid var(--border);
     }
 
-    .dice-number {
-      font-size: 26px;
-      font-weight: 900;
-      min-width: 76px;
+    .game-modal-body {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .game-modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 14px;
+      background: #0d0d16;
+      display: none;
+    }
+
+    .gateway-placeholder {
+      max-width: 420px;
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 20px;
       text-align: center;
-      padding: 8px 12px;
-      border-radius: 12px;
-      background: rgba(124, 58, 237, 0.16);
-      border: 1px solid rgba(139, 92, 246, 0.35);
-      color: #ede9fe;
-    }
-
-    .dice-number.rolling {
-      animation: shakeDice 0.16s infinite;
-      color: var(--gold);
-    }
-
-    @keyframes shakeDice {
-      0% { transform: rotate(-4deg) scale(1.03); }
-      50% { transform: rotate(4deg) scale(0.98); }
-      100% { transform: rotate(-3deg) scale(1.02); }
-    }
-
-    .dice-stage.is-win {
-      border-color: rgba(34, 197, 94, 0.55);
-      background: rgba(34, 197, 94, 0.11);
-      animation: winFlash 0.45s ease;
-    }
-
-    .dice-stage.is-lose {
-      border-color: rgba(239, 68, 68, 0.55);
-      background: rgba(239, 68, 68, 0.11);
-      animation: loseShake 0.35s ease;
-    }
-
-    @keyframes winFlash {
-      0% { transform: scale(0.98); }
-      50% { transform: scale(1.02); }
-      100% { transform: scale(1); }
-    }
-
-    @keyframes loseShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px); }
-      75% { transform: translateX(5px); }
     }
 
     .win { color: var(--green); font-weight: 800; }
@@ -500,7 +527,6 @@
       padding: 10px 0;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
-      animation: pageEnter 0.22s ease;
     }
 
     .history-item:last-child {
@@ -562,7 +588,6 @@
       font-weight: 700;
       color: var(--muted);
       padding: 6px 4px;
-      transition: color 0.15s ease, transform 0.15s ease;
     }
 
     .nav-btn.active {
@@ -570,15 +595,11 @@
       background: radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.34), transparent 72%);
     }
 
-    .nav-btn.active span:first-child {
-      transform: translateY(-2px) scale(1.08);
-    }
-
     .toast {
       position: fixed;
       top: 72px;
       left: 50%;
-      transform: translateX(-50%) translateY(-8px);
+      transform: translateX(-50%);
       background: rgba(23, 23, 38, 0.96);
       border: 1px solid var(--border-strong);
       color: var(--text);
@@ -586,7 +607,7 @@
       border-radius: 999px;
       font-size: 13px;
       font-weight: 700;
-      z-index: 60;
+      z-index: 95;
       display: none;
       max-width: 92%;
       text-align: center;
@@ -608,7 +629,7 @@
 
   <div class="ticker">
     <div class="live-dot"></div>
-    <div class="ticker-text" id="liveTicker">Мгновенные выплаты • Кости онлайн • Выбирай множитель и испытывай удачу</div>
+    <div class="ticker-text" id="liveTicker">Витрина провайдеров готова • Фильтры по студиям • Подключение кошелька на следующем шаге</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -616,38 +637,37 @@
   <!-- ЛОББИ -->
   <section class="page active" id="page-lobby">
     <div class="promo-banner">
-      <div class="badge">🔥 Быстрый старт</div>
-      <h2 style="font-size: 20px; margin-bottom: 6px;">С возвращением, <span id="lobbyName">Игрок</span>!</h2>
-      <p class="muted">Баланс и история операций синхронизированы с сервером. Запускай игру или пополняй счёт в одно касание.</p>
+      <div class="badge">🎰 Провайдеры и слоты</div>
+      <h2 style="font-size: 20px; margin-bottom: 6px;">Привет, <span id="lobbyName">Игрок</span>!</h2>
+      <p class="muted">Выбирай студию и игру в каталоге, а баланс синхронизируется с твоим аккаунтом на сервере.</p>
       <div class="row">
-        <button class="gold" style="flex: 1;" onclick="openPage('games')">🎲 Играть сейчас</button>
+        <button class="gold" style="flex: 1;" onclick="openPage('games')">🎰 Открыть витрину</button>
         <button class="green" onclick="openPage('cashier')">💳 Касса</button>
       </div>
     </div>
 
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h2>Популярные игры</h2>
+        <h2>Провайдеры</h2>
         <span class="muted" style="cursor:pointer; color:#c4b5fd;" onclick="openPage('games')">Все игры →</span>
       </div>
-      <div class="games-grid">
-        <button type="button" class="game-card" onclick="openPage('games')">
-          <div>
-            <div class="game-icon">🎲</div>
-            <div style="font-weight:800; font-size:15px;">Кости</div>
-            <div class="muted" style="font-size:11px; margin-top:2px;">Порог 5–95 и быстрый расчёт</div>
-          </div>
-          <div class="game-tag">ОНЛАЙН</div>
-        </button>
-
-        <button type="button" class="game-card locked" onclick="showToast('Игра «Мины» уже в разработке')">
-          <div>
-            <div class="game-icon">💣</div>
-            <div style="font-weight:800; font-size:15px;">Мины</div>
-            <div class="muted" style="font-size:11px; margin-top:2px;">Открывай клетки без подрыва</div>
-          </div>
-          <div class="game-tag soon">СКОРО</div>
-        </button>
+      <div class="provider-strip">
+        <div class="provider-pill" onclick="selectProviderAndOpen('Pragmatic')">
+          <span>Pragmatic</span>
+          <span class="p-badge">СЛОТЫ</span>
+        </div>
+        <div class="provider-pill" onclick="selectProviderAndOpen('Hacksaw')">
+          <span>Hacksaw</span>
+          <span class="p-badge">ХИТЫ</span>
+        </div>
+        <div class="provider-pill" onclick="selectProviderAndOpen('BGaming')">
+          <span>BGaming</span>
+          <span class="p-badge">КРАШ / СЛОТЫ</span>
+        </div>
+        <div class="provider-pill" onclick="selectProviderAndOpen('Evolution')">
+          <span>Evolution</span>
+          <span class="p-badge">LIVE</span>
+        </div>
       </div>
     </div>
 
@@ -657,81 +677,28 @@
     </div>
   </section>
 
-  <!-- ИГРЫ -->
+  <!-- ИГРЫ (ВИТРИНА ПРОВАЙДЕРОВ) -->
   <section class="page" id="page-games">
     <div class="card">
-      <h2>🎲 Кости (Dice)</h2>
-      <p class="muted">Выбери сумму и порог от 5 до 95. Если число ниже порога — выигрыш сразу на балансе.</p>
+      <h2>Каталог провайдеров</h2>
+      <p class="muted">Фильтруй игры по провайдеру или жанру. Запуск идёт через серверную сессию (на следующем шаге подключим API-кошелёк).</p>
 
-      <div class="row">
-        <input type="number" id="diceBet" placeholder="Ставка" min="1" step="1" value="50" />
-        <input type="number" id="diceTarget" placeholder="Порог (<)" min="5" max="95" step="1" value="50" />
+      <div class="tabs" id="providerTabs">
+        <button type="button" class="tab-btn active" data-provider="all" onclick="setProviderFilter('all')">Все студии</button>
+        <button type="button" class="tab-btn" data-provider="Pragmatic" onclick="setProviderFilter('Pragmatic')">Pragmatic</button>
+        <button type="button" class="tab-btn" data-provider="Hacksaw" onclick="setProviderFilter('Hacksaw')">Hacksaw</button>
+        <button type="button" class="tab-btn" data-provider="BGaming" onclick="setProviderFilter('BGaming')">BGaming</button>
+        <button type="button" class="tab-btn" data-provider="Evolution" onclick="setProviderFilter('Evolution')">Evolution</button>
       </div>
 
-      <div class="chips">
-        <button type="button" class="chip" onclick="setBet(10)">10 ₽</button>
-        <button type="button" class="chip" onclick="setBet(50)">50 ₽</button>
-        <button type="button" class="chip" onclick="setBet(100)">100 ₽</button>
-        <button type="button" class="chip" onclick="setBet(500)">500 ₽</button>
-        <button type="button" class="chip" onclick="adjustBet(0.5)">½</button>
-        <button type="button" class="chip" onclick="adjustBet(2)">x2</button>
+      <div class="tabs" id="categoryTabs">
+        <button type="button" class="tab-btn active" data-cat="all" onclick="setCategoryFilter('all')">Все жанры</button>
+        <button type="button" class="tab-btn" data-cat="slots" onclick="setCategoryFilter('slots')">Слоты</button>
+        <button type="button" class="tab-btn" data-cat="live" onclick="setCategoryFilter('live')">Live</button>
+        <button type="button" class="tab-btn" data-cat="fast" onclick="setCategoryFilter('fast')">Быстрые</button>
       </div>
 
-      <div class="row">
-        <button class="gold" style="width: 100%;" id="rollDiceBtn" onclick="playDice()">Бросить кубик</button>
-      </div>
-
-      <div class="dice-stage" id="diceStage">
-        <div class="dice-number" id="diceNumBox">--.--</div>
-        <div id="diceResult" class="muted" style="flex:1;">Готов к броску</div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h2>Каталог игр</h2>
-      <div class="tabs">
-        <button type="button" class="tab-btn active" onclick="setFilterTab(this, 'all')">Все</button>
-        <button type="button" class="tab-btn" onclick="setFilterTab(this, 'fast')">Быстрые</button>
-        <button type="button" class="tab-btn" onclick="setFilterTab(this, 'soon')">Скоро</button>
-      </div>
-
-      <div class="games-grid">
-        <button type="button" class="game-card" data-cat="fast" onclick="document.getElementById('diceBet').scrollIntoView({behavior:'smooth'})">
-          <div>
-            <div class="game-icon">🎲</div>
-            <div style="font-weight:800;">Кости</div>
-            <div class="muted" style="font-size:11px;">Мгновенный бросок</div>
-          </div>
-          <div class="game-tag">АКТИВНА</div>
-        </button>
-
-        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Мины» появятся в следующем обновлении')">
-          <div>
-            <div class="game-icon">💣</div>
-            <div style="font-weight:800;">Мины</div>
-            <div class="muted" style="font-size:11px;">Растущий множитель</div>
-          </div>
-          <div class="game-tag soon">СКОРО</div>
-        </button>
-
-        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Краш» появится в следующем обновлении')">
-          <div>
-            <div class="game-icon">🚀</div>
-            <div style="font-weight:800;">Краш</div>
-            <div class="muted" style="font-size:11px;">График множителя</div>
-          </div>
-          <div class="game-tag soon">СКОРО</div>
-        </button>
-
-        <button type="button" class="game-card locked" data-cat="soon" onclick="showToast('«Рулетка» появится в следующем обновлении')">
-          <div>
-            <div class="game-icon">🎡</div>
-            <div style="font-weight:800;">Рулетка</div>
-            <div class="muted" style="font-size:11px;">Красное / Чёрное / Зеро</div>
-          </div>
-          <div class="game-tag soon">СКОРО</div>
-        </button>
-      </div>
+      <div class="games-grid" id="catalogGrid"></div>
     </div>
   </section>
 
@@ -739,7 +706,7 @@
   <section class="page" id="page-cashier">
     <div class="card">
       <h2>Пополнение счёта</h2>
-      <p class="muted">Выбери сумму и способ — баланс обновится сразу после ответа сервера.</p>
+      <p class="muted">Средства начисляются через сервер и сразу сохраняются в твоём профиле.</p>
       <div class="row">
         <input type="number" id="depositAmount" placeholder="Сумма" min="1" step="1" value="500" />
         <select id="depositMethod">
@@ -789,6 +756,32 @@
     </div>
   </section>
 
+  <!-- ОКНО ЗАПУСКА ИГРЫ ПРОВАЙДЕРА -->
+  <div class="game-modal" id="gameModal">
+    <div class="game-modal-bar">
+      <div>
+        <div style="font-size: 14px; font-weight: 800;" id="modalGameTitle">Игра</div>
+        <div class="muted" style="font-size: 11px;" id="modalGameMeta">Провайдер • Режим</div>
+      </div>
+      <button type="button" class="secondary" style="padding: 8px 12px; font-size: 12px;" onclick="closeGameModal()">✕ Закрыть</button>
+    </div>
+    <div class="game-modal-body">
+      <iframe id="gameIframe" allow="autoplay; fullscreen"></iframe>
+      <div class="gateway-placeholder" id="gatewayBox">
+        <div style="font-size: 34px; margin-bottom: 8px;" id="gatewayIcon">🎰</div>
+        <h3 style="font-size: 17px; margin-bottom: 6px;" id="gatewayTitle">Сессия провайдера не подключена</h3>
+        <p class="muted" style="margin-bottom: 14px;">
+          Экран запуска уже готов. Чтобы игра загрузилась в <code>iframe</code> с реальным балансом, на следующем шаге подключим серверный эндпоинт запуска сессии и бесшовный кошелёк на бэкенде.
+        </p>
+        <div class="stat-box" style="text-align: left; margin-bottom: 14px;">
+          <div class="stat-label">Параметры запуска</div>
+          <div style="font-size: 12px; font-weight: 700;" id="gatewayParams">gameId: - | mode: -</div>
+        </div>
+        <button type="button" class="gold" style="width: 100%;" onclick="closeGameModal()">Вернуться в каталог</button>
+      </div>
+    </div>
+  </div>
+
   <!-- НИЖНЕЕ МЕНЮ -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-page="lobby" onclick="openPage('lobby')">
@@ -818,79 +811,135 @@
       tg.expand();
     }
 
+    const GAMES_CATALOG = [
+      { id: "gates-of-olympus", title: "Gates of Olympus", provider: "Pragmatic", cat: "slots", icon: "⚡", sub: "Каскады и множители" },
+      { id: "sweet-bonanza", title: "Sweet Bonanza", provider: "Pragmatic", cat: "slots", icon: "🍭", sub: "Бонусные спины" },
+      { id: "wanted-dead", title: "Wanted Dead or a Wild", provider: "Hacksaw", cat: "slots", icon: "🤠", sub: "Дуэли и множители" },
+      { id: "le-bandit", title: "Le Bandit", provider: "Hacksaw", cat: "slots", icon: "🦝", sub: "Кластеры и сундуки" },
+      { id: "aviamaster-bg", title: "Aviamasters", provider: "BGaming", cat: "fast", icon: "✈️", sub: "Быстрый раунд" },
+      { id: "elvis-frog", title: "Elvis Frog in Vegas", provider: "BGaming", cat: "slots", icon: "🐸", sub: "Респины и джекпоты" },
+      { id: "lightning-roulette", title: "Lightning Roulette", provider: "Evolution", cat: "live", icon: "🎡", sub: "Live-эфир и числа" },
+      { id: "crazy-time-live", title: "Crazy Time", provider: "Evolution", cat: "live", icon: "🎪", sub: "Бонусные раунды Live" }
+    ];
+
+    let activeProvider = "all";
+    let activeCategory = "all";
+
     function getTgPlayer() {
       const user = tg && tg.initDataUnsafe && tg.initDataUnsafe.user ? tg.initDataUnsafe.user : null;
       if (user && user.id) {
-        return {
-          userId: String(user.id),
-          firstName: user.first_name || "Игрок"
-        };
+        return { userId: String(user.id), firstName: user.first_name || "Игрок" };
       }
       let fallbackId = localStorage.getItem("paradise_demo_id");
       if (!fallbackId) {
         fallbackId = "web_" + Math.random().toString(36).slice(2, 9);
         localStorage.setItem("paradise_demo_id", fallbackId);
       }
-      return {
-        userId: fallbackId,
-        firstName: "Игрок"
-      };
+      return { userId: fallbackId, firstName: "Игрок" };
     }
 
     const player = getTgPlayer();
     let currentUser = null;
     let lastBalanceNum = null;
 
-    const tickerMessages = [
-      "Мгновенные выплаты • Кости онлайн • Выбирай множитель и испытывай удачу",
-      "Быстрые ставки в 1 клик: 10 ₽, 50 ₽, 100 ₽, 500 ₽ • Пополнение в кассе",
-      "Скоро в каталоге: Мины, Краш и Рулетка — следи за обновлениями"
-    ];
-    let tickerIdx = 0;
-    setInterval(() => {
-      tickerIdx = (tickerIdx + 1) % tickerMessages.length;
-      const el = document.getElementById("liveTicker");
-      if (el) el.textContent = tickerMessages[tickerIdx];
-    }, 3800);
-
     function showToast(msg) {
       const el = document.getElementById("toast");
       el.textContent = msg;
       el.style.display = "block";
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => {
-        el.style.display = "none";
-      }, 2400);
+      window.__toastTimer = setTimeout(() => { el.style.display = "none"; }, 2400);
     }
 
     function openPage(pageName) {
       document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-
       const targetPage = document.getElementById("page-" + pageName);
       if (targetPage) targetPage.classList.add("active");
-
       const targetBtn = document.querySelector('.nav-btn[data-page="' + pageName + '"]');
       if (targetBtn) targetBtn.classList.add("active");
     }
 
-    function setFilterTab(btn, category) {
-      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.querySelectorAll('#page-games .games-grid .game-card').forEach((card) => {
-        const cat = card.getAttribute("data-cat");
-        card.style.display = (category === "all" || cat === category) ? "flex" : "none";
+    function selectProviderAndOpen(providerName) {
+      setProviderFilter(providerName);
+      openPage("games");
+    }
+
+    function setProviderFilter(provider) {
+      activeProvider = provider;
+      document.querySelectorAll("#providerTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-provider") === provider);
       });
+      renderCatalog();
     }
 
-    function setBet(val) {
-      document.getElementById("diceBet").value = val;
+    function setCategoryFilter(cat) {
+      activeCategory = cat;
+      document.querySelectorAll("#categoryTabs .tab-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === cat);
+      });
+      renderCatalog();
     }
 
-    function adjustBet(factor) {
-      const input = document.getElementById("diceBet");
-      const current = Number(input.value) || 10;
-      input.value = Math.max(1, Math.round(current * factor));
+    function renderCatalog() {
+      const grid = document.getElementById("catalogGrid");
+      const filtered = GAMES_CATALOG.filter((g) => {
+        const okProv = activeProvider === "all" || g.provider === activeProvider;
+        const okCat = activeCategory === "all" || g.cat === activeCategory;
+        return okProv && okCat;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="muted" style="grid-column: 1 / -1;">По выбранным фильтрам игр пока нет.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((g) => `
+        <div class="slot-card">
+          <div>
+            <div class="slot-top">
+              <div class="slot-thumb">${g.icon}</div>
+              <div class="slot-provider">${g.provider}</div>
+            </div>
+            <div class="slot-title">${g.title}</div>
+            <div class="slot-sub">${g.sub}</div>
+          </div>
+          <div class="slot-actions">
+            <button type="button" class="slot-btn gold" onclick="launchProviderGame('${g.id}', 'real')">Играть</button>
+            <button type="button" class="slot-btn demo" onclick="launchProviderGame('${g.id}', 'demo')">Демо</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    async function launchProviderGame(gameId, mode) {
+      const game = GAMES_CATALOG.find((x) => x.id === gameId);
+      if (!game) return;
+
+      const modal = document.getElementById("gameModal");
+      const iframe = document.getElementById("gameIframe");
+      const placeholder = document.getElementById("gatewayBox");
+
+      document.getElementById("modalGameTitle").textContent = game.title;
+      document.getElementById("modalGameMeta").textContent = `${game.provider} • Режим: ${mode === "demo" ? "Демо" : "На баланс"}`;
+      document.getElementById("gatewayIcon").textContent = game.icon;
+      document.getElementById("gatewayTitle").textContent = `${game.title} (${game.provider})`;
+      document.getElementById("gatewayParams").textContent = `userId: ${player.userId} | gameId: ${game.id} | mode: ${mode}`;
+
+      iframe.style.display = "none";
+      iframe.src = "about:blank";
+      placeholder.style.display = "block";
+      modal.classList.add("open");
+
+      // На следующем шаге здесь будет вызов /api/provider/launch на твоём сервере,
+      // который вернёт реальный launchUrl от провайдера/агрегатора для iframe.
+    }
+
+    function closeGameModal() {
+      const modal = document.getElementById("gameModal");
+      const iframe = document.getElementById("gameIframe");
+      iframe.src = "about:blank";
+      iframe.style.display = "none";
+      modal.classList.remove("open");
     }
 
     function setDeposit(val) {
@@ -948,7 +997,7 @@
       const histEl = document.getElementById("lobbyHistory");
       const list = Array.isArray(user.history) ? user.history : [];
       if (!list.length) {
-        histEl.innerHTML = `<span class="muted">Операций пока нет. Пополни счёт или сделай первую ставку.</span>`;
+        histEl.innerHTML = `<span class="muted">Операций пока нет. Пополни счёт в кассе.</span>`;
         return;
       }
 
@@ -1029,59 +1078,7 @@
       }
     }
 
-    async function playDice() {
-      const bet = Number(document.getElementById("diceBet").value);
-      const target = Number(document.getElementById("diceTarget").value);
-      const btn = document.getElementById("rollDiceBtn");
-      const stage = document.getElementById("diceStage");
-      const numBox = document.getElementById("diceNumBox");
-      const resBox = document.getElementById("diceResult");
-
-      btn.disabled = true;
-      stage.className = "dice-stage";
-      numBox.className = "dice-number rolling";
-      resBox.className = "muted";
-      resBox.style.flex = "1";
-      resBox.textContent = "Бросаем кубик...";
-
-      const spinTimer = setInterval(() => {
-        numBox.textContent = (Math.random() * 100).toFixed(2);
-      }, 65);
-
-      try {
-        const data = await apiRequest("/api/bet/dice", {
-          userId: player.userId,
-          firstName: player.firstName,
-          bet,
-          target
-        });
-
-        await new Promise((r) => setTimeout(r, 420));
-        clearInterval(spinTimer);
-        numBox.className = "dice-number";
-        numBox.textContent = Number(data.roll).toFixed(2);
-
-        renderUser(data.user);
-
-        if (data.won) {
-          stage.className = "dice-stage is-win";
-          resBox.innerHTML = `<span class="win">Победа +${Number(data.payout).toFixed(2)} ₽ (${data.mult}x)</span><div class="muted" style="font-size:11px;">Выпало ${data.roll} &lt; ${target}</div>`;
-        } else {
-          stage.className = "dice-stage is-lose";
-          resBox.innerHTML = `<span class="lose">Проигрыш -${bet.toFixed(2)} ₽</span><div class="muted" style="font-size:11px;">Выпало ${data.roll} &ge; ${target}</div>`;
-        }
-      } catch (err) {
-        clearInterval(spinTimer);
-        numBox.className = "dice-number";
-        numBox.textContent = "ERR";
-        stage.className = "dice-stage is-lose";
-        resBox.innerHTML = `<span class="lose">${err.message}</span>`;
-        showToast(err.message);
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
+    renderCatalog();
     syncSession(false);
   </script>
 </body>
