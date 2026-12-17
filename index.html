@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Paradise Casino Mini App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --danger: #ef4444;
+      --gold: #f59e0b;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .user-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .user-name {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .user-badge {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .balance-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #0b1120;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    .refill-btn {
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--gold);
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      padding: 5px;
+      border-radius: 12px;
+    }
+
+    .tab {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .tab.active {
+      background: #0b1120;
+      color: var(--text);
+    }
+
+    /* Panel */
+    .panel {
+      background: var(--card);
+      padding: 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Controls */
+    .control-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .bet-input-wrap {
+      display: flex;
+      gap: 6px;
+    }
+
+    input[type="number"], select {
+      flex: 1;
+      background: #0b1120;
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .quick-btn {
+      background: #334155;
+      color: var(--text);
+      border: none;
+      padding: 0 12px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary.cashout {
+      background: var(--gold);
+      color: #451a03;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Mines Grid */
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+
+    .tile {
+      aspect-ratio: 1;
+      background: #0b1120;
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+      user-select: none;
+    }
+
+    .tile:active:not(.revealed) {
+      transform: scale(0.94);
+    }
+
+    .tile.gem {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--accent);
+    }
+
+    .tile.bomb {
+      background: rgba(239, 68, 68, 0.25);
+      border-color: var(--danger);
+    }
+
+    .tile.dimmed {
+      opacity: 0.4;
+    }
+
+    .status-bar {
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      min-height: 20px;
+      color: var(--muted);
+    }
+
+    .status-bar.win { color: var(--accent); }
+    .status-bar.lose { color: var(--danger); }
+
+    /* Dice UI */
+    .dice-display {
+      background: #0b1120;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .dice-number {
+      font-size: 48px;
+      font-weight: 900;
+      letter-spacing: -1px;
+    }
+
+    .dice-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .stat-card {
+      background: #0b1120;
+      padding: 10px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="user-info">
+      <div class="user-name" id="userName">Игрок</div>
+      <div class="user-badge">ДЕМО-РЕЖИМ (Виртуальный баланс)</div>
+    </div>
+    <div class="balance-box">
+      <span id="balance">1000.00</span> 🪙
+      <button class="refill-btn" onclick="refillBalance()" title="Сбросить баланс">+</button>
+    </div>
+  </div>
+
+  <!-- Game Tabs -->
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('mines')">💣 Мины</button>
+    <button class="tab" onclick="switchTab('dice')">🎲 Кости</button>
+  </div>
+
+  <!-- MINES GAME -->
+  <div id="tab-mines" class="panel">
+    <div class="mines-grid" id="minesGrid"></div>
+
+    <div class="status-bar" id="minesStatus">Сделайте ставку и откройте ячейки</div>
+
+    <div class="control-row">
+      <div class="label-row">
+        <span>Ставка</span>
+        <span>След. множитель: <b id="nextMult" style="color:var(--accent)">1.00x</b></span>
+      </div>
+      <div class="bet-input-wrap">
+        <input type="number" id="minesBet" value="100" min="10" step="10" />
+        <button class="quick-btn" onclick="adjustBet('minesBet', 0.5)">½</button>
+        <button class="quick-btn" onclick="adjustBet('minesBet', 2)">2x</button>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="label-row"><span>Количество мин</span></div>
+      <select id="minesCount">
+        <option value="1">1 мина</option>
+        <option value="3" selected>3 мины</option>
+        <option value="5">5 мин</option>
+        <option value="10">10 мин</option>
+        <option value="15">15 мин</option>
+        <option value="24">24 мины (Хардкор)</option>
+      </select>
+    </div>
+
+    <button class="btn-primary" id="minesActionBtn" onclick="handleMinesAction()">Начать игру</button>
+  </div>
+
+  <!-- DICE GAME -->
+  <div id="tab-dice" class="panel hidden">
+    <div class="dice-display">
+      <div class="dice-number" id="diceResult">50.00</div>
+      <div class="status-bar" id="diceStatus">Выпадет меньше выбранного числа?</div>
+    </div>
+
+    <div class="control-row">
+      <div class="label-row">
+        <span>Порог: меньше <b id="diceTargetLabel">50</b></span>
+      </div>
+      <input type="range" id="diceSlider" min="5" max="95" value="50" oninput="updateDiceMath()" />
+    </div>
+
+    <div class="dice-stats">
+      <div class="stat-card">
+        <div class="stat-val" id="diceMult">1.96x</div>
+        <div class="stat-lbl">Множитель</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-val" id="diceChance">50%</div>
+        <div class="stat-lbl">Шанс победы</div>
+      </div>
+    </div>
+
+    <div class="control-row">
+      <div class="label-row"><span>Ставка</span></div>
+      <div class="bet-input-wrap">
+        <input type="number" id="diceBet" value="100" min="10" step="10" />
+        <button class="quick-btn" onclick="adjustBet('diceBet', 0.5)">½</button>
+        <button class="quick-btn" onclick="adjustBet('diceBet', 2)">2x</button>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="rollDice()">Бросить кубик</button>
+  </div>
+
+<script>
+  // Init Telegram WebApp
+  const tg = window.Telegram?.WebApp;
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    const user = tg.initDataUnsafe?.user;
+    if (user?.first_name) {
+      document.getElementById('userName').textContent = user.first_name;
+    }
+  }
+
+  function haptic(type = 'light') {
+    if (!tg?.HapticFeedback) return;
+    if (type === 'success' || type === 'error') {
+      tg.HapticFeedback.notificationOccurred(type);
+    } else {
+      tg.HapticFeedback.impactOccurred(type);
+    }
+  }
+
+  // Balance state
+  let balance = 1000;
+  function updateBalanceUI() {
+    document.getElementById('balance').textContent = balance.toFixed(2);
+  }
+  function refillBalance() {
+    balance = 1000;
+    updateBalanceUI();
+    haptic('light');
+  }
+  function adjustBet(inputId, factor) {
+    const el = document.getElementById(inputId);
+    let val = Math.max(10, Math.floor(Number(el.value) * factor));
+    if (val > balance && balance >= 10) val = Math.floor(balance);
+    el.value = val;
+    haptic('light');
+  }
+
+  // Tabs
+  function switchTab(tab) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    event.target.classList.add('active');
+    document.getElementById('tab-mines').classList.toggle('hidden', tab !== 'mines');
+    document.getElementById('tab-dice').classList.toggle('hidden', tab !== 'dice');
+    haptic('light');
+  }
+
+  // ============ MINES LOGIC ============
+  let minesActive = false;
+  let minesPositions = new Set();
+  let minesRevealed = 0;
+  let minesCurrentBet = 0;
+  let minesCurrentMult = 1;
+  let minesTotalBombs = 3;
+  const HOUSE_EDGE = 0.98;
+
+  function calcMinesMultiplier(bombs, safeOpened) {
+    if (safeOpened === 0) return 1;
+    let prob = 1;
+    for (let i = 0; i < safeOpened; i++) {
+      prob *= (25 - bombs - i) / (25 - i);
+    }
+    return Math.max(1, (HOUSE_EDGE / prob));
+  }
+
+  function renderMinesGrid(lock = false) {
+    const grid = document.getElementById('minesGrid');
+    grid.innerHTML = '';
+    for (let i = 0; i < 25; i++) {
+      const tile = document.createElement('div');
+      tile.className = 'tile';
+      tile.dataset.idx = i;
+      if (!lock) {
+        tile.onclick = () => clickMineTile(i, tile);
+      }
+      grid.appendChild(tile);
+    }
+  }
+
+  function handleMinesAction() {
+    const btn = document.getElementById('minesActionBtn');
+    const status = document.getElementById('minesStatus');
+
+    if (minesActive) {
+      if (minesRevealed === 0) return;
+      const win = minesCurrentBet * minesCurrentMult;
+      balance += win;
+      updateBalanceUI();
+      minesActive = false;
+      btn.textContent = 'Начать игру';
+      btn.classList.remove('cashout');
+      status.textContent = `Забрали ${win.toFixed(2)} (${minesCurrentMult.toFixed(2)}x)!`;
+      status.className = 'status-bar win';
+      revealAllMines();
+      haptic('success');
+      return;
+    }
+
+    const bet = Number(document.getElementById('minesBet').value);
+    if (isNaN(bet) || bet <= 0 || bet > balance) {
+      status.textContent = 'Недостаточно средств или неверная ставка';
+      status.className = 'status-bar lose';
+      haptic('error');
+      return;
+    }
+
+    balance -= bet;
+    updateBalanceUI();
+    minesCurrentBet = bet;
+    minesTotalBombs = Number(document.getElementById('minesCount').value);
+    minesRevealed = 0;
+    minesCurrentMult = 1;
+    minesActive = true;
+
+    minesPositions.clear();
+    while (minesPositions.size < minesTotalBombs) {
+      minesPositions.add(Math.floor(Math.random() * 25));
+    }
+
+    renderMinesGrid(false);
+    document.getElementById('nextMult').textContent = calcMinesMultiplier(minesTotalBombs, 1).toFixed(2) + 'x';
+    btn.textContent = 'Выберите ячейку...';
+    btn.disabled = true;
+    btn.classList.add('cashout');
+    status.textContent = 'Игра идет! Найдите алмазы';
+    status.className = 'status-bar';
+    haptic('medium');
+  }
+
+  function clickMineTile(idx, tileEl) {
+    if (!minesActive || tileEl.classList.contains('revealed')) return;
+    tileEl.classList.add('revealed');
+
+    const btn = document.getElementById('minesActionBtn');
+    const status = document.getElementById('minesStatus');
+
+    if (minesPositions.has(idx)) {
+      tileEl.classList.add('bomb');
+      tileEl.textContent = '💣';
+      minesActive = false;
+      btn.textContent = 'Начать игру';
+      btn.disabled = false;
+      btn.classList.remove('cashout');
+      status.textContent = 'БУМ! Вы попали на мину';
+      status.className = 'status-bar lose';
+      revealAllMines();
+      haptic('error');
+    } else {
+      tileEl.classList.add('gem');
+      tileEl.textContent = '💎';
+      minesRevealed++;
+      minesCurrentMult = calcMinesMultiplier(minesTotalBombs, minesRevealed);
+      const potentialWin = minesCurrentBet * minesCurrentMult;
+      btn.disabled = false;
+      btn.textContent = `Забрать ${potentialWin.toFixed(2)} (${minesCurrentMult.toFixed(2)}x)`;
+      document.getElementById('nextMult').textContent =
+        minesRevealed + minesTotalBombs < 25
+          ? calcMinesMultiplier(minesTotalBombs, minesRevealed + 1).toFixed(2) + 'x'
+          : 'MAX';
+      haptic('light');
+
+      if (minesRevealed === 25 - minesTotalBombs) {
+        handleMinesAction();
+      }
+    }
+  }
+
+  function revealAllMines() {
+    document.querySelectorAll('#minesGrid .tile').forEach((tile, i) => {
+      if (!tile.classList.contains('revealed')) {
+        tile.classList.add('dimmed');
+        if (minesPositions.has(i)) {
+          tile.textContent = '💣';
+        } else {
+          tile.textContent = '💎';
+        }
+      }
+    });
+  }
+
+  // ============ DICE LOGIC ============
+  function updateDiceMath() {
+    const target = Number(document.getElementById('diceSlider').value);
+    const mult = (98 / target);
+    document.getElementById('diceTargetLabel').textContent = target;
+    document.getElementById('diceChance').textContent = target + '%';
+    document.getElementById('diceMult').textContent = mult.toFixed(2) + 'x';
+  }
+
+  function rollDice() {
+    const bet = Number(document.getElementById('diceBet').value);
+    const target = Number(document.getElementById('diceSlider').value);
+    const status = document.getElementById('diceStatus');
+    const resEl = document.getElementById('diceResult');
+
+    if (isNaN(bet) || bet <= 0 || bet > balance) {
+      status.textContent = 'Недостаточно средств';
+      status.className = 'status-bar lose';
+      haptic('error');
+      return;
+    }
+
+    balance -= bet;
+    const roll = Math.random() * 100;
+    resEl.textContent = roll.toFixed(2);
+
+    if (roll < target) {
+      const mult = 98 / target;
+      const win = bet * mult;
+      balance += win;
+      resEl.style.color = 'var(--accent)';
+      status.textContent = `Победа! +${win.toFixed(2)} (${mult.toFixed(2)}x)`;
+      status.className = 'status-bar win';
+      haptic('success');
+    } else {
+      resEl.style.color = 'var(--danger)';
+      status.textContent = `Проигрыш (${roll.toFixed(2)} ≥ ${target})`;
+      status.className = 'status-bar lose';
+      haptic('error');
+    }
+    updateBalanceUI();
+  }
+
+  // Init
+  renderMinesGrid(true);
+  updateDiceMath();
+</script>
+</body>
+</html>
