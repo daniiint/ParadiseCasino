@@ -464,7 +464,6 @@
       color: var(--text);
     }
 
-    /* Модальный экран запуска игры провайдера */
     .game-modal {
       position: fixed;
       inset: 0;
@@ -629,7 +628,7 @@
 
   <div class="ticker">
     <div class="live-dot"></div>
-    <div class="ticker-text" id="liveTicker">Витрина провайдеров готова • Фильтры по студиям • Подключение кошелька на следующем шаге</div>
+    <div class="ticker-text" id="liveTicker">Витрина провайдеров готова • Фильтры по студиям • Сессии через сервер</div>
   </div>
 
   <div class="toast" id="toast"></div>
@@ -681,7 +680,7 @@
   <section class="page" id="page-games">
     <div class="card">
       <h2>Каталог провайдеров</h2>
-      <p class="muted">Фильтруй игры по провайдеру или жанру. Запуск идёт через серверную сессию (на следующем шаге подключим API-кошелёк).</p>
+      <p class="muted">Фильтруй игры по провайдеру или жанру. Запуск идёт через серверную сессию.</p>
 
       <div class="tabs" id="providerTabs">
         <button type="button" class="tab-btn active" data-provider="all" onclick="setProviderFilter('all')">Все студии</button>
@@ -771,10 +770,10 @@
         <div style="font-size: 34px; margin-bottom: 8px;" id="gatewayIcon">🎰</div>
         <h3 style="font-size: 17px; margin-bottom: 6px;" id="gatewayTitle">Сессия провайдера не подключена</h3>
         <p class="muted" style="margin-bottom: 14px;">
-          Экран запуска уже готов. Чтобы игра загрузилась в <code>iframe</code> с реальным балансом, на следующем шаге подключим серверный эндпоинт запуска сессии и бесшовный кошелёк на бэкенде.
+          Экран запуска готов. Когда добавишь URL провайдера/агрегатора на сервере, игра откроется здесь автоматически.
         </p>
         <div class="stat-box" style="text-align: left; margin-bottom: 14px;">
-          <div class="stat-label">Параметры запуска</div>
+          <div class="stat-label">Статус сессии</div>
           <div style="font-size: 12px; font-weight: 700;" id="gatewayParams">gameId: - | mode: -</div>
         </div>
         <button type="button" class="gold" style="width: 100%;" onclick="closeGameModal()">Вернуться в каталог</button>
@@ -918,20 +917,38 @@
       const modal = document.getElementById("gameModal");
       const iframe = document.getElementById("gameIframe");
       const placeholder = document.getElementById("gatewayBox");
+      const paramsEl = document.getElementById("gatewayParams");
 
       document.getElementById("modalGameTitle").textContent = game.title;
       document.getElementById("modalGameMeta").textContent = `${game.provider} • Режим: ${mode === "demo" ? "Демо" : "На баланс"}`;
       document.getElementById("gatewayIcon").textContent = game.icon;
       document.getElementById("gatewayTitle").textContent = `${game.title} (${game.provider})`;
-      document.getElementById("gatewayParams").textContent = `userId: ${player.userId} | gameId: ${game.id} | mode: ${mode}`;
+      paramsEl.textContent = "Запрашиваем игровую сессию у сервера...";
 
       iframe.style.display = "none";
       iframe.src = "about:blank";
       placeholder.style.display = "block";
       modal.classList.add("open");
 
-      // На следующем шаге здесь будет вызов /api/provider/launch на твоём сервере,
-      // который вернёт реальный launchUrl от провайдера/агрегатора для iframe.
+      try {
+        const data = await apiRequest("/api/provider/launch", {
+          userId: player.userId,
+          firstName: player.firstName,
+          gameId: game.id,
+          mode
+        });
+
+        if (data.launchUrl) {
+          placeholder.style.display = "none";
+          iframe.style.display = "block";
+          iframe.src = data.launchUrl;
+        } else {
+          paramsEl.textContent = `Сессия создана ✓ | token: ${data.sessionToken.slice(0, 12)}... | баланс: ${Number(data.balance || 0).toFixed(2)} ₽`;
+        }
+      } catch (err) {
+        paramsEl.textContent = `Ошибка запуска: ${err.message}`;
+        showToast(err.message);
+      }
     }
 
     function closeGameModal() {
